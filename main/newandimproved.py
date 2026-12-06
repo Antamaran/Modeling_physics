@@ -219,8 +219,8 @@ def simulate_spinning_fall(body, impulse, start_time, end_time, time_step):
     area_vectors = 0.5 * np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0]) # surface area.
 
 
-    centroids = triangles.mean(axis=1, keepdims=True) # mean of each triangle.
-    sample_position=triangle_matrix+centroids/2 # distance halfway between each vertex. So point in which drag acts
+    centroids = triangles.mean(axis=1, keepdims=True) # mean of all triangles, but still shaped N,1,3
+    sample_position=(triangle_matrix+centroids)/2 # distance halfway between each vertex. So point in which drag acts
     sample_offsets = (sample_position - body.center_of_mass).reshape(-1, 3) # -com, to transform com to origin. 
     sample_area_vectors = np.repeat(area_vectors / 3, 3, axis=0)
 
