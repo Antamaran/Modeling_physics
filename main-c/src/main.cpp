@@ -1,6 +1,7 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
+#include <algorithm>
 #include <cmath>
 #include <vector>
 #include <iostream>
@@ -11,10 +12,6 @@ const float gravity = 9.81f;
 const float rho0 = 1.225f;              // Sea-level air density (kg/m^3)
 const float scaleHeight = 8500.0f;      // Atmosphere scale height (m)
 const float dragCoefficient = 2.0f;
-//SIMULATION CONSTANT
-const float simulationStep = 0.01f;
-float accumulatedTime = 0.0f;
-float max_time=100.0f;
 
 struct Triangle {
     glm::vec3 a;
@@ -38,8 +35,10 @@ struct PhysicsObject{ //TODO: decide, do class or do c struct.
 
 };
 TriangleMesh mesh{
-    {{-1.0f, -1.0f, 0.0f}, { 1.0f, -1.0f, 0.0f}, { 1.0f,  1.0f, 0.0f}},
-    {{-1.0f, -1.0f, 0.0f}, { 1.0f,  1.0f, 0.0f}, {-1.0f,  1.0f, 0.0f}}
+    {{-1.0f, 0.0f, -1.0f}, { 1.0f, 0.0f, -1.0f}, { 0.0f, 0.0f, 1.0f}}
+};
+TriangleMesh colormesh{
+    {{1.0f, 1.0f, 1.0f}}
 };
 
 float projectedTriangleArea(const PhysicsObject& object, bool isClosedConvexMesh){
@@ -74,7 +73,73 @@ void updateObject(PhysicsObject& object, float dt){
 
 
 
+// OpenGL shader helpers.
+GLuint compileShader(GLenum type, const char* source){
+    GLuint shader = glCreateShader(type);
+    glShaderSource(shader, 1, &source, nullptr);
+    glCompileShader(shader);
 
+    GLint success;
+    glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
+    if (!success) {
+        char log[512];
+        glGetShaderInfoLog(shader, sizeof(log), nullptr, log);
+        std::cerr << "Shader compilation failed:\n" << log << '\n';
+        glDeleteShader(shader);
+        return 0;
+    }
+
+    return shader;
+}
+
+GLuint createShaderProgram(){
+    const char* vertexSource = R"(
+        #version 330 core
+        layout (location = 0) in vec3 aPosition;
+        uniform mat4 uMvp;
+
+        void main()
+        {
+            gl_Position = uMvp * vec4(aPosition, 1.0);
+        }
+    )";
+
+    const char* fragmentSource = R"(
+        #version 330 core
+        out vec4 FragColor;
+
+        void main()
+        {
+            FragColor = vec4(0.2, 0.7, 1.0, 1.0);
+        }
+    )";
+
+    GLuint vertexShader = compileShader(GL_VERTEX_SHADER, vertexSource);
+    GLuint fragmentShader = compileShader(GL_FRAGMENT_SHADER, fragmentSource);
+    if (!vertexShader || !fragmentShader) {
+        return 0;
+    }
+
+    GLuint program = glCreateProgram();
+    glAttachShader(program, vertexShader);
+    glAttachShader(program, fragmentShader);
+    glLinkProgram(program);
+
+    glDeleteShader(vertexShader);
+    glDeleteShader(fragmentShader);
+
+    GLint success;
+    glGetProgramiv(program, GL_LINK_STATUS, &success);
+    if (!success) {
+        char log[512];
+        glGetProgramInfoLog(program, sizeof(log), nullptr, log);
+        std::cerr << "Shader linking failed:\n" << log << '\n';
+        glDeleteProgram(program);
+        return 0;
+    }
+
+    return program;
+}
 
 
 int main(){
@@ -112,28 +177,119 @@ int main(){
     glEnable(GL_DEPTH_TEST);
 
 
-    //our object mesh
+    const GLuint shaderProgram = createShaderProgram();
+    if (!shaderProgram) {
+        glfwDestroyWindow(window);
+        glfwTerminate();
+        return -1;
+    }
+
+    const float vertices[] = {
+        -1.0f, 0.0f, -1.0f,
+         1.0f, 0.0f, -1.0f,
+         0.0f, 0.0f,  1.0f
+    };
+
+    GLuint vertexArray;
+    GLuint vertexBuffer;
+    glGenVertexArrays(1, &vertexArray); //for vao
+    glGenBuffers(1, &vertexBuffer); //for vbo
+
+    glBindVertexArray(vertexArray); //active
+    glBindBuffer(GL_ARRAY_BUFFER, vertexBuffer);//activate
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);//to gpu.
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);//for layout
+    glEnableVertexAttribArray(0);//for layout
+    glBindVertexArray(0);// unbind vao as done.
 
     PhysicsObject tri;
     tri.mass=10.0f;
-    tri.position={0.0f, 0.0f, 1000.0f};
+    tri.position={0.0f, 0.0f, 8.0f};
     tri.velocity={0.0f, 0.0f, 0.0f};
     tri.acceleration={0.0f, 0.0f, -9.81f};
 
     tri.centerOfMass={0.0f, 0.2f, 0.0f};
     tri.orientation={1.0f};
-    tri.angularVelocity={0.0f};
+    tri.angularVelocity = glm::vec3(0.0f);
 
     tri.mesh=mesh;
 
-    // Render until the user closes the window.
-    while (!glfwWindowShouldClose(window) && accumulatedTime<=max_time){
-        updateObject(tri, simulationStep);
-        accumulatedTime += simulationStep;
+    const float aspectRatio = 1280.0f / 720.0f;
+    const glm::mat4 projection = glm::ortho(
+        -10.0f * aspectRatio, 10.0f * aspectRatio,
+        -10.0f, 10.0f,
+        0.1f, 100.0f
+    );
+    const glm::mat4 view = glm::lookAt(
+        glm::vec3(0.0f, -20.0f, 8.0f), //og position.
+        glm::vec3(0.0f, 0.0f, 0.0f), //look at origin
+        glm::vec3(0.0f, 0.0f, 1.0f) //upwards is z
+    );
+    const float groundZ = 0.0f;
+    const float groundVertices[] = {
+        -1.0f, -1.0f, groundZ,
+        1.0f, -1.0f, groundZ,
+        1.0f,  1.0f, groundZ,
+
+        -1.0f, -1.0f, groundZ,
+        1.0f,  1.0f, groundZ,
+        -1.0f,  1.0f, groundZ
+    };
+    GLuint groundVao, groundVbo;
+    glGenVertexArrays(1, &groundVao);
+    glGenBuffers(1, &groundVbo);
+
+    glBindVertexArray(groundVao);
+    glBindBuffer(GL_ARRAY_BUFFER, groundVbo);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(groundVertices),groundVertices, GL_STATIC_DRAW);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE,3*sizeof(float), nullptr);
+    glEnableVertexAttribArray(0);
+    glBindVertexArray(0);
+    const GLint mvpLocation = glGetUniformLocation(shaderProgram, "uMvp");
+    double previousFrameTime = glfwGetTime();
+
+    // Render and simulate until the user closes the window.
+    while (!glfwWindowShouldClose(window)){
+        const double currentFrameTime = glfwGetTime();
+        const float deltaTime = static_cast<float>(std::min(currentFrameTime - previousFrameTime, 0.05));// chnge in time.
+
+        previousFrameTime = currentFrameTime;
+
+        updateObject(tri, deltaTime);
+        if (tri.position.z < 0.0f) {
+            tri.position = {0.0f, 0.0f, 8.0f};
+            tri.velocity = {0.0f, 0.0f, 0.0f};
+        }
+
+        int framebufferWidth;
+        int framebufferHeight;
+        glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);
+        glViewport(0, 0, framebufferWidth, framebufferHeight);
+        glClearColor(0.08f, 0.08f, 0.12f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+
+        glUseProgram(shaderProgram);
+
+        const glm::mat4 groundMvp=projection*view;
+        glUniformMatrix4fv(mvpLocation, 1, GL_FALSE, glm::value_ptr(groundMvp));
+        glBindVertexArray(groundVao);
+        glDrawArrays(GL_TRIANGLES, 0, 6);
+
+        const glm::mat4 model = glm::translate(glm::mat4(1.0f), tri.position);
+        const glm::mat4 mvp=projection*view * model;
+        glUniformMatrix4fv(mvpLocation, 1, GL_FALSE, glm::value_ptr(mvp));
+        glBindVertexArray(vertexArray);
+        glDrawArrays(GL_TRIANGLES, 0, 3);
+
+        glfwSwapBuffers(window);
         glfwPollEvents();
     }
 
     // Release the window and GLFW resources.
+    glDeleteBuffers(1, &vertexBuffer);
+    glDeleteVertexArrays(1, &vertexArray);
+    glDeleteProgram(shaderProgram);
     glfwDestroyWindow(window);
     glfwTerminate();
     // Return 0 to indicate successful program shutdown.
