@@ -60,21 +60,21 @@ float projectedTriangleArea(const PhysicsObject& object, bool isClosedConvexMesh
 void updateObject(PhysicsObject& object, float dt){
     const glm::vec3 velocity=object.velocity;
     const float c=0.5f*rho0*std::exp(-object.position.z/scaleHeight)*dragCoefficient;
-    const float speed = glm::length(velocity);
+    const float speed=glm::length(velocity);
 
     const glm::vec3 gravityAcceleration{0.0f, 0.0f, -gravity};
-    const glm::vec3 dragAcceleration =-(c/object.mass)*speed*velocity*projectedTriangleArea(object, false);
+    const glm::vec3 dragAcceleration=-(c/object.mass)*speed*velocity*projectedTriangleArea(object, false);
 
-    object.acceleration = gravityAcceleration + dragAcceleration;
+    object.acceleration=gravityAcceleration + dragAcceleration;
 
-    object.position += velocity * dt;
-    object.velocity += object.acceleration * dt;
+    object.position+=velocity*dt;
+    object.velocity+=object.acceleration*dt;
 }
 
 
 
 // OpenGL shader helpers.
-GLuint compileShader(GLenum type, const char* source){
+GLuint compileShader(GLenum type, const char* source){ //from stack overflow
     GLuint shader = glCreateShader(type);
     glShaderSource(shader, 1, &source, nullptr);
     glCompileShader(shader);
@@ -92,7 +92,7 @@ GLuint compileShader(GLenum type, const char* source){
     return shader;
 }
 
-GLuint createShaderProgram(){
+GLuint createShaderProgram(){ //from stack overflow.
     const char* vertexSource = R"(
         #version 330 core
         layout (location = 0) in vec3 aPosition;
@@ -192,6 +192,7 @@ int main(){
 
     GLuint vertexArray;
     GLuint vertexBuffer;
+    
     glGenVertexArrays(1, &vertexArray); //for vao
     glGenBuffers(1, &vertexBuffer); //for vbo
 
@@ -227,13 +228,13 @@ int main(){
     );
     const float groundZ = 0.0f;
     const float groundVertices[] = {
-        -1.0f, -1.0f, groundZ,
-        1.0f, -1.0f, groundZ,
-        1.0f,  1.0f, groundZ,
+        -20.0f, -20.0f, groundZ,
+        20.0f, -20.0f, groundZ,
+        20.0f,  20.0f, groundZ,
 
-        -1.0f, -1.0f, groundZ,
-        1.0f,  1.0f, groundZ,
-        -1.0f,  1.0f, groundZ
+        -20.0f, -20.0f, groundZ,
+        20.0f,  20.0f, groundZ,
+        -20.0f,  20.0f, groundZ
     };
     GLuint groundVao, groundVbo;
     glGenVertexArrays(1, &groundVao);

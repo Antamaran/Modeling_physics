@@ -18,7 +18,7 @@ triangle_matrix = np.array([[[-1, 0, 0], [1, 0, 0], [0, 1, 0]]])
 # A uniform 6 kg triangular plate with 4 kg of ballast at the mesh origin.
 # The ballast shifts the center of mass away from the plate centroid, giving drag a lever arm.
 FALLING_OBJECT = Object(
-    volume=None, surface_area=triangle_matrix, mass=10, x=0, y=0, z=H0,
+    volume=None, surface_area=triangle_matrix, mass=10, x=0, y=0, z=H0, # should be center of mass
     x_velocity=INITIAL_X_VELOCITY, y_velocity=INITIAL_Y_VELOCITY,
     z_velocity=INITIAL_Z_VELOCITY, center_of_mass=(0, 0.2, 0),
     principal_moments=(0.6, 1.0, 1.6)  # kg m² about the center of mass
@@ -233,8 +233,7 @@ def simulate_spinning_fall(body, impulse, start_time, end_time, time_step):
     # Rotate omega into the body axes, apply L = I * omega, then return L in world axes.
     angular_momentum = orientation @ (moments * (orientation.T @ omega))
 
-    time = start_time
-    times = [time]
+    times = [start_time]
     positions = [position]
     velocities = [velocity]
     spins = [omega]
@@ -310,10 +309,9 @@ def plot_vertical_fall():
     plot_directional_field(times, vertical_velocities, ax)
     ax.plot(times, vertical_velocities, color="tab:red", linewidth=2, label="Euler solution")
     if effective_gravity > 0:
-        analytical_velocities = analytical_solution(
-            np.asarray(times) - times[0], FALLING_OBJECT.mass, air_dens, drag_coeff,
-            FALLING_OBJECT.mesh_area, -vertical_velocities[0], effective_gravity
-        )
+        analytical_velocities = analytical_solution(np.asarray(times) - times[0], FALLING_OBJECT.mass, air_dens, drag_coeff, 
+                                                    FALLING_OBJECT.mesh_area, -vertical_velocities[0], effective_gravity
+                                                    )
         print("Vertical velocity RMSE (m/s):", calculate_error(vertical_velocities, analytical_velocities))
         ax.plot(times, analytical_velocities, color="tab:blue", linewidth=2, label="Analytical solution")
     ax.set_xlabel("Time (s)")
@@ -322,24 +320,15 @@ def plot_vertical_fall():
     ax.grid(True)
     ax.legend()
     plot_position(times, coordinates)
-    plot_components(
-        times, velocities, "Velocity over time", ("vx (m/s)", "vy (m/s)", "vz (m/s)")
-    )
+    plot_components(times, velocities, "Velocity over time", ("vx (m/s)", "vy (m/s)", "vz (m/s)"))
 
 
 def main():
-    times, velocities, positions, angular_velocities = simulate_spinning_fall(
-        FALLING_OBJECT, I0, T0, T_end, SPIN_TIME_STEP
-    )
+    times, velocities, positions, angular_velocities = simulate_spinning_fall(FALLING_OBJECT, I0, T0, T_end, SPIN_TIME_STEP)
     # The history arrays store one row per time. Transpose them to plot one series per axis.
     plot_position(times, positions.T)
-    plot_components(
-        times, velocities.T, "Velocity over time", ("vx (m/s)", "vy (m/s)", "vz (m/s)")
-    )
-    plot_components(
-        times, angular_velocities.T, "Angular velocity over time",
-        ("ωx (rad/s)", "ωy (rad/s)", "ωz (rad/s)")
-    )
+    plot_components(times, velocities.T, "Velocity over time", ("vx (m/s)", "vy (m/s)", "vz (m/s)"))
+    plot_components(times, angular_velocities.T, "Angular velocity over time",("ωx (rad/s)", "ωy (rad/s)", "ωz (rad/s)"))
     plt.show()
 
 
