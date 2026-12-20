@@ -224,7 +224,11 @@ int main(){
     tri.acceleration={0.0f, 0.0f, -9.81f};
 
     tri.centerOfMass={0.0f, 0.2f, 0.0f};
-    tri.orientation={1.0f};
+    tri.orientation = glm::mat3(glm::rotate(
+        glm::mat4(1.0f),
+        glm::radians(45.0f),
+        glm::vec3(1.0f, 0.0f, 0.0f)
+        ));
     tri.angularVelocity = glm::vec3(0.0f);
 
     tri.mesh=mesh;
@@ -277,11 +281,6 @@ int main(){
             }
         }
 
-        if (tri.position.z<0.0f) {
-            tri.position={0.0f, 0.0f, 8.0f};
-            tri.velocity={0.0f, 0.0f, 0.0f};
-        }
-
         int framebufferWidth;
         int framebufferHeight;
         glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);
@@ -302,9 +301,13 @@ int main(){
         glBindVertexArray(groundVao);
         glDrawArrays(GL_TRIANGLES, 0, 6);
 
-        const glm::mat4 model = glm::translate(glm::mat4(1.0f), tri.position);
+        const glm::mat4 model=glm::translate(glm::mat4(1.0f), tri.position)*glm::mat4(tri.orientation);
+
         const glm::mat4 mvp=projection*view * model;
         glUniformMatrix4fv(mvpLocation, 1, GL_FALSE, glm::value_ptr(mvp));
+
+        
+        glUniform3f(colorLocation, 1.0f, 1.0f, 1.0f);
         glBindVertexArray(vertexArray);
         glDrawArrays(GL_TRIANGLES, 0, 3);
 
@@ -315,6 +318,8 @@ int main(){
     // Release the window and GLFW resources.
     glDeleteBuffers(1, &vertexBuffer);
     glDeleteVertexArrays(1, &vertexArray);
+    glDeleteBuffers(1, &groundVbo);
+    glDeleteVertexArrays(1, &groundVao);
     glDeleteProgram(shaderProgram);
     glfwDestroyWindow(window);
     glfwTerminate();
