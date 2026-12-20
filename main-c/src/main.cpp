@@ -130,6 +130,14 @@ int main(){
         glfwTerminate();
         return -1;
     }
+    PhysicsObject tri(10.0f, mesh);
+
+    
+    tri.position={0.0f, 0.0f, 8.0f};
+    tri.velocity={0.0f, 0.0f, 0.0f};
+
+    tri.orientation = glm::mat3(1.0f);
+    tri.angularVelocity = glm::vec3(0.0f);
 
     std::vector<float> vertices;
 
@@ -154,12 +162,7 @@ int main(){
     glEnableVertexAttribArray(0);//for layout
     glBindVertexArray(0);// unbind vao as done.
 
-    PhysicsObject tri(10.0f, mesh);
-    tri.position={0.0f, 0.0f, 8.0f};
-    tri.velocity={0.0f, 0.0f, 0.0f};
-
-    tri.orientation = glm::mat3(1.0f);
-    tri.angularVelocity = glm::vec3(0.0f);
+    
 
 
     const float aspectRatio=1280.0f/720.0f;
@@ -229,7 +232,7 @@ int main(){
         glBindVertexArray(groundVao);
         glDrawArrays(GL_TRIANGLES, 0, 6);
 
-        const glm::mat4 model=glm::translate(glm::mat4(1.0f), tri.position)*glm::mat4(tri.orientation)*glm::translate(glm::mat4(1.0f), -tri.centerOfMass);
+        const glm::mat4 model=glm::translate(glm::mat4(1.0f), tri.position)*glm::mat4(tri.orientation);
 
         const glm::mat4 mvp=projection*view * model;
         glUniformMatrix4fv(mvpLocation, 1, GL_FALSE, glm::value_ptr(mvp));

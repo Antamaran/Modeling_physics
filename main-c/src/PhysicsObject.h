@@ -2,6 +2,7 @@
 
 #include <glm/glm.hpp>
 #include <vector>
+#include <glm/gtc/matrix_transform.hpp>
 
 //CONSTANTS
 const float gravity = 9.81f;
@@ -15,6 +16,7 @@ struct Triangle {
     glm::vec3 c;
 };
 
+
 using TriangleMesh = std::vector<Triangle>;
 
 class PhysicsObject {
@@ -25,7 +27,6 @@ public:
     glm::vec3 velocity{0.0f};
     glm::vec3 acceleration{0.0f};
 
-    glm::vec3 centerOfMass{0.0f};
     glm::mat3 orientation{1.0f};
     glm::vec3 angularVelocity{0.0f}; //make world for now, if nescesery turn local later. 
 
@@ -38,3 +39,4 @@ public:
     float lowestPoint() const;
     void updateObject(float dt);
 };
+

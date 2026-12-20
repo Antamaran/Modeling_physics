@@ -1,12 +1,17 @@
 #include "PhysicsObject.h"
 #include <algorithm>
 #include <cmath>
-#include <glm/gtc/matrix_transform.hpp>
 
-PhysicsObject::PhysicsObject(float mass, const TriangleMesh& mesh): mass(mass), mesh(mesh){
-    centerOfMass = calculateCenterOfMass();
+PhysicsObject::PhysicsObject(float mass, const TriangleMesh& amesh): mass(mass), mesh(amesh){
+
+    glm::vec3 centerOfMass = calculateCenterOfMass();
+
+    for(Triangle& t : mesh){
+        t.a-=centerOfMass;
+        t.b-=centerOfMass;
+        t.c-=centerOfMass;
+    }
 }
-
 glm::vec3 PhysicsObject::calculateCenterOfMass() const {
     glm::vec3 temp_com{0.0f};
     float totalArea = 0.0f;
@@ -30,7 +35,7 @@ float PhysicsObject::lowestPoint() const {
 
     for(const Triangle& t : mesh){
         for(const glm::vec3& vertex : {t.a, t.b, t.c}){
-            glm::vec3 worldVertex=orientation*(vertex-centerOfMass)+position;
+            glm::vec3 worldVertex=orientation*(vertex)+position;
 
             lowest = std::min(worldVertex.z, lowest);
         }
@@ -42,7 +47,10 @@ float PhysicsObject::lowestPoint() const {
 void PhysicsObject::updateObject(float dt) {
     const float c=0.5f*rho0*std::exp(-position.z/scaleHeight)*dragCoefficient;
 
-    glm::vec3 wind{5.0f, 0.0f,0.0f};//m/s
+    glm::vec3 wind{5.0f, 0.0f,0.0f};//m/s CONSTANT
+    for(const Triangle& t: mesh){
+
+    }
     const glm::vec3 relativeVelocity=velocity-wind;
     const float speed=glm::length(relativeVelocity);
 
