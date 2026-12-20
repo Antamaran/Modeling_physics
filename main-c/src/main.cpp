@@ -5,13 +5,12 @@
 #include <cmath>
 #include <vector>
 #include <iostream>
-#include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include "PhysicsObject.h"
 
 
 TriangleMesh mesh{
-    {{-1.0f, 0.0f, -1.0f}, { 1.0f, 0.0f, -1.0f}, { 0.0f, 0.0f, 1.0f}}
+    {{-1.0f, -1.0f, 0.0f}, { 1.0f, -1.0f, 0.0f}, { 0.0f, 1.0f, 0.2f}}
 };
 TriangleMesh colormesh{
     {{1.0f, 1.0f, 1.0f}}
@@ -159,11 +158,7 @@ int main(){
     tri.position={0.0f, 0.0f, 8.0f};
     tri.velocity={0.0f, 0.0f, 0.0f};
 
-    tri.orientation = glm::mat3(glm::rotate(
-        glm::mat4(1.0f),
-        glm::radians(45.0f),
-        glm::vec3(1.0f, 0.0f, 0.0f)
-        ));
+    tri.orientation = glm::mat3(1.0f);
     tri.angularVelocity = glm::vec3(0.0f);
 
 
@@ -232,7 +227,7 @@ int main(){
 
 
         glBindVertexArray(groundVao);
-        glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(vertices.size()/3));
+        glDrawArrays(GL_TRIANGLES, 0, 6);
 
         const glm::mat4 model=glm::translate(glm::mat4(1.0f), tri.position)*glm::mat4(tri.orientation)*glm::translate(glm::mat4(1.0f), -tri.centerOfMass);
 
@@ -242,7 +237,7 @@ int main(){
         
         glUniform3f(colorLocation, 1.0f, 1.0f, 1.0f);
         glBindVertexArray(vertexArray);
-        glDrawArrays(GL_TRIANGLES, 0, 3);
+        glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(vertices.size()/3));
 
         glfwSwapBuffers(window);
         glfwPollEvents();

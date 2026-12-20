@@ -27,14 +27,14 @@ public:
 
     glm::vec3 centerOfMass{0.0f};
     glm::mat3 orientation{1.0f};
-    glm::vec3 angularVelocity{0.0f};
+    glm::vec3 angularVelocity{0.0f}; //make world for now, if nescesery turn local later. 
 
     TriangleMesh mesh;
 
     PhysicsObject(float mass, const TriangleMesh& mesh);
 
     glm::vec3 calculateCenterOfMass() const;
-    float projectedTriangleArea(bool isClosedConvexMesh) const;
+    float projectedTriangleArea(bool isClosedConvexMesh, glm::vec3 direction) const;
     float lowestPoint() const;
     void updateObject(float dt);
 };

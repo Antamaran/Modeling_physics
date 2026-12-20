@@ -1,6 +1,7 @@
 #include "PhysicsObject.h"
 #include <algorithm>
 #include <cmath>
+#include <glm/gtc/matrix_transform.hpp>
 
 PhysicsObject::PhysicsObject(float mass, const TriangleMesh& mesh): mass(mass), mesh(mesh){
     centerOfMass = calculateCenterOfMass();
@@ -40,21 +41,32 @@ float PhysicsObject::lowestPoint() const {
 }
 void PhysicsObject::updateObject(float dt) {
     const float c=0.5f*rho0*std::exp(-position.z/scaleHeight)*dragCoefficient;
-    const float speed=glm::length(velocity);
+
+    glm::vec3 wind{5.0f, 0.0f,0.0f};//m/s
+    const glm::vec3 relativeVelocity=velocity-wind;
+    const float speed=glm::length(relativeVelocity);
 
     const glm::vec3 gravityAcceleration{0.0f, 0.0f, -gravity};
-    const glm::vec3 dragAcceleration=-(c/mass)*speed*velocity*projectedTriangleArea(false);
+    const glm::vec3 dragAcceleration=-(c/mass)*speed*velocity*projectedTriangleArea(false, velocity);
 
-    acceleration=gravityAcceleration + dragAcceleration;
-
+    acceleration=gravityAcceleration+dragAcceleration;
     velocity+=acceleration*dt;
     position+=velocity*dt;
+    
+    float angularSpeed=glm::length(angularVelocity);
+
+    if(angularSpeed>1e-6f){
+        float radians_rotated=(angularSpeed*dt);
+        glm::vec3 axis=glm::normalize(angularVelocity);
+        glm::mat3 rotation = glm::mat3(glm::rotate(glm::mat4(1.0f), radians_rotated, axis));
+        orientation=orientation*rotation;
+    }
 }
-float PhysicsObject::projectedTriangleArea(bool isClosedConvexMesh) const{
+
+float PhysicsObject::projectedTriangleArea(bool isClosedConvexMesh, glm::vec3 direction) const{
     if (glm::length(velocity) < 1e-6f) {
         return 0.0f;
     }
-    glm::vec3 direction=glm::normalize(velocity);
     float totalarea = 0.0f;
 
     for(const Triangle& triangle : mesh){
