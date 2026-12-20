@@ -56,7 +56,19 @@ float projectedTriangleArea(const PhysicsObject& object, bool isClosedConvexMesh
 
     return isClosedConvexMesh? 0.5f * totalarea: totalarea;
 }
+float lowestPoint(const PhysicsObject& object){
+    float lowest = INFINITY;
 
+    for(const Triangle& t : object.mesh){
+        for(const glm::vec3& vertex : {t.a, t.b, t.c}){
+            glm::vec3 worldVertex =object.orientation * vertex + object.position;
+
+            lowest = std::min(worldVertex.z, lowest);
+        }
+    }
+
+    return lowest;
+}
 void updateObject(PhysicsObject& object, float dt){
     const glm::vec3 velocity=object.velocity;
     const float c=0.5f*rho0*std::exp(-object.position.z/scaleHeight)*dragCoefficient;
@@ -108,9 +120,11 @@ GLuint createShaderProgram(){ //from stack overflow.
         #version 330 core
         out vec4 FragColor;
 
+        uniform vec3 uColor;
+
         void main()
         {
-            FragColor = vec4(0.2, 0.7, 1.0, 1.0);
+            FragColor = vec4(uColor, 1.0);
         }
     )";
 
@@ -192,7 +206,7 @@ int main(){
 
     GLuint vertexArray;
     GLuint vertexBuffer;
-    
+
     glGenVertexArrays(1, &vertexArray); //for vao
     glGenBuffers(1, &vertexBuffer); //for vbo
 
@@ -215,17 +229,11 @@ int main(){
 
     tri.mesh=mesh;
 
-    const float aspectRatio = 1280.0f / 720.0f;
-    const glm::mat4 projection = glm::ortho(
-        -10.0f * aspectRatio, 10.0f * aspectRatio,
-        -10.0f, 10.0f,
-        0.1f, 100.0f
-    );
-    const glm::mat4 view = glm::lookAt(
-        glm::vec3(0.0f, -20.0f, 8.0f), //og position.
-        glm::vec3(0.0f, 0.0f, 0.0f), //look at origin
-        glm::vec3(0.0f, 0.0f, 1.0f) //upwards is z
-    );
+    const float aspectRatio=1280.0f/720.0f;
+    const glm::mat4 projection=glm::perspective(glm::radians(45.0f),aspectRatio,0.1f,100.0f);
+    const glm::mat4 view=glm::lookAt(glm::vec3(12.0f, -18.0f, 12.0f),glm::vec3(0.0f, 0.0f, 4.0f),glm::vec3(0.0f, 0.0f, 1.0f));//camerapos, camera looks at, upwards direction.
+
+
     const float groundZ = 0.0f;
     const float groundVertices[] = {
         -20.0f, -20.0f, groundZ,
@@ -246,7 +254,9 @@ int main(){
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE,3*sizeof(float), nullptr);
     glEnableVertexAttribArray(0);
     glBindVertexArray(0);
-    const GLint mvpLocation = glGetUniformLocation(shaderProgram, "uMvp");
+    //get locations of variables, since universly declared. 
+    const GLint mvpLocation=glGetUniformLocation(shaderProgram, "uMvp");
+    const GLint colorLocation=glGetUniformLocation(shaderProgram, "uColor");
     double previousFrameTime = glfwGetTime();
 
     // Render and simulate until the user closes the window.
@@ -257,9 +267,19 @@ int main(){
         previousFrameTime = currentFrameTime;
 
         updateObject(tri, deltaTime);
-        if (tri.position.z < 0.0f) {
-            tri.position = {0.0f, 0.0f, 8.0f};
-            tri.velocity = {0.0f, 0.0f, 0.0f};
+        float lowest=lowestPoint(tri);
+
+        if(lowest<=groundZ){
+            tri.position.z+=groundZ-lowest;
+
+            if(tri.velocity.z<0.0f){
+                tri.velocity.z=0.0f;
+            }
+        }
+
+        if (tri.position.z<0.0f) {
+            tri.position={0.0f, 0.0f, 8.0f};
+            tri.velocity={0.0f, 0.0f, 0.0f};
         }
 
         int framebufferWidth;
@@ -274,6 +294,11 @@ int main(){
 
         const glm::mat4 groundMvp=projection*view;
         glUniformMatrix4fv(mvpLocation, 1, GL_FALSE, glm::value_ptr(groundMvp));
+
+        
+        glUniform3f(colorLocation, 0.0f, 1.0f, 0.0f);
+
+
         glBindVertexArray(groundVao);
         glDrawArrays(GL_TRIANGLES, 0, 6);
 

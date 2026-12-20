@@ -18,7 +18,7 @@ triangle_matrix = np.array([[[-1, 0, 0], [1, 0, 0], [0, 1, 0]]])
 # A uniform 6 kg triangular plate with 4 kg of ballast at the mesh origin.
 # The ballast shifts the center of mass away from the plate centroid, giving drag a lever arm.
 FALLING_OBJECT = Object(
-    volume=None, surface_area=triangle_matrix, mass=10, x=0, y=0, z=H0, # should be center of mass
+    volume=None, surface_area=triangle_matrix, mass=10, x=0, y=0, z=H0, #should be center of mass
     x_velocity=INITIAL_X_VELOCITY, y_velocity=INITIAL_Y_VELOCITY,
     z_velocity=INITIAL_Z_VELOCITY, center_of_mass=(0, 0.2, 0),
     principal_moments=(0.6, 1.0, 1.6)  # kg m² about the center of mass
@@ -53,9 +53,9 @@ def analytical_solution(t, m, rho, Cd, A, V0, g=9.81):
             np.tan(rate * (apex_time - ascent_time)) - np.tanh(rate * descent_time)
         )
 
-    speed_ratio = V0 / terminal_speed
-    drag_term = np.tanh(rate * t)
-    return -terminal_speed * (speed_ratio + drag_term) / (1 + speed_ratio * drag_term)
+    speed_ratio = V0/terminal_speed
+    drag_term = np.tanh(rate*t)
+    return -terminal_speed*(speed_ratio + drag_term)/(1+speed_ratio*drag_term)
 
 def air_resistance(air_dens, velocity,drag_coeff,area):
     return 0.5 * air_dens * velocity**2 * drag_coeff * area
@@ -73,7 +73,7 @@ def differntial_hieght(velocity):
 
 def euler_step_velocity(step, V_current, M, G, drag_coeff, air_dens, area):
     DvDt = differntial_velocity(M, G, drag_coeff, air_dens, V_current, area)
-    V_current = V_current + DvDt * step
+    V_current=V_current+DvDt*step
     
     return V_current
 
@@ -219,6 +219,8 @@ def simulate_spinning_fall(body, impulse, start_time, end_time, time_step):
     area_vectors = 0.5 * np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0]) # surface area.
 
 
+
+
     centroids = triangles.mean(axis=1, keepdims=True) # mean of all triangles, but still shaped N,1,3
     sample_position=(triangle_matrix+centroids)/2 # distance halfway between each vertex. So point in which drag acts
     sample_offsets = (sample_position - body.center_of_mass).reshape(-1, 3) # -com, to transform com to origin. 
@@ -230,6 +232,7 @@ def simulate_spinning_fall(body, impulse, start_time, end_time, time_step):
     acceleration = np.array([body.x_acceleration, body.y_acceleration, body.z_acceleration - G])
     orientation = body.orientation
     omega = body.angular_velocity
+
     # Rotate omega into the body axes, apply L = I * omega, then return L in world axes.
     angular_momentum = orientation @ (moments * (orientation.T @ omega))
 
@@ -242,7 +245,7 @@ def simulate_spinning_fall(body, impulse, start_time, end_time, time_step):
         dt = min(time_step, end_time - time)
         landing = velocity[2] < 0 and position[2] <= -velocity[2] * dt
         if landing:
-            dt = position[2] / -velocity[2]
+            dt = position[2]/-velocity[2]
             if dt == 0:
                 break
 

@@ -50,3 +50,4 @@ class Object:
         self.x_acceleration=force[0]
         self.y_acceleration=force[1]
         self.z_acceleration=force[2]
+      # could automatically calculate center of mass. 
