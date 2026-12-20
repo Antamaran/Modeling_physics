@@ -7,8 +7,11 @@ find_package(glfw3 CONFIG REQUIRED)
 find_package(glad CONFIG REQUIRED)
 find_package(glm CONFIG REQUIRED)
 
-add_executable(physics_simulation src/main.cpp)
-
+add_executable(
+    physics_simulation
+    src/main.cpp
+    src/PhysicsObject.cpp
+)
 target_link_libraries(
     physics_simulation
     PRIVATE

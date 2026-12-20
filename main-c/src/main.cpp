@@ -7,81 +7,15 @@
 #include <iostream>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
-//CONSTANTS
-const float gravity = 9.81f;
-const float rho0 = 1.225f;              // Sea-level air density (kg/m^3)
-const float scaleHeight = 8500.0f;      // Atmosphere scale height (m)
-const float dragCoefficient = 2.0f;
+#include "PhysicsObject.h"
 
-struct Triangle {
-    glm::vec3 a;
-    glm::vec3 b;
-    glm::vec3 c;
-};
 
-using TriangleMesh = std::vector<Triangle>;
-
-struct PhysicsObject{ //TODO: decide, do class or do c struct. 
-    float mass;
-    glm::vec3 position;
-    glm::vec3 velocity;
-    glm::vec3 acceleration;
-
-    glm::vec3 centerOfMass;
-    glm::mat3 orientation;
-    glm::vec3 angularVelocity{0.0f};
-
-    TriangleMesh mesh;
-
-};
 TriangleMesh mesh{
     {{-1.0f, 0.0f, -1.0f}, { 1.0f, 0.0f, -1.0f}, { 0.0f, 0.0f, 1.0f}}
 };
 TriangleMesh colormesh{
     {{1.0f, 1.0f, 1.0f}}
 };
-
-float projectedTriangleArea(const PhysicsObject& object, bool isClosedConvexMesh){
-    if (glm::length(object.velocity) < 1e-6f) {
-        return 0.0f;
-    }
-    glm::vec3 direction=glm::normalize(object.velocity);
-    float totalarea = 0.0f;
-
-    for(Triangle triangle: object.mesh){
-        glm::vec3 triArea=0.5f*glm::cross(triangle.b-triangle.a, triangle.c-triangle.a);
-        triArea=object.orientation*triArea;
-        totalarea+=std::abs(glm::dot(triArea, direction));
-    }
-
-    return isClosedConvexMesh? 0.5f * totalarea: totalarea;
-}
-float lowestPoint(const PhysicsObject& object){
-    float lowest = INFINITY;
-
-    for(const Triangle& t : object.mesh){
-        for(const glm::vec3& vertex : {t.a, t.b, t.c}){
-            glm::vec3 worldVertex =object.orientation * vertex + object.position;
-
-            lowest = std::min(worldVertex.z, lowest);
-        }
-    }
-
-    return lowest;
-}
-void updateObject(PhysicsObject& object, float dt){
-    const glm::vec3 velocity=object.velocity;
-    const float c=0.5f*rho0*std::exp(-object.position.z/scaleHeight)*dragCoefficient;
-    const float speed=glm::length(velocity);
-
-    const glm::vec3 gravityAcceleration{0.0f, 0.0f, -gravity};
-    const glm::vec3 dragAcceleration=-(c/object.mass)*speed*velocity*projectedTriangleArea(object, false);
-
-    object.acceleration=gravityAcceleration + dragAcceleration;
-
-    object.position+=velocity*dt;
-    object.velocity+=object.acceleration*dt;
-}
 
 
 
@@ -198,11 +132,15 @@ int main(){
         return -1;
     }
 
-    const float vertices[] = {
-        -1.0f, 0.0f, -1.0f,
-         1.0f, 0.0f, -1.0f,
-         0.0f, 0.0f,  1.0f
-    };
+    std::vector<float> vertices;
+
+    for(const Triangle& t : mesh){
+        for(const glm::vec3& vertex : {t.a, t.b, t.c}){
+            vertices.push_back(vertex.x);
+            vertices.push_back(vertex.y);
+            vertices.push_back(vertex.z);
+        }
+    }
 
     GLuint vertexArray;
     GLuint vertexBuffer;
@@ -212,18 +150,15 @@ int main(){
 
     glBindVertexArray(vertexArray); //active
     glBindBuffer(GL_ARRAY_BUFFER, vertexBuffer);//activate
-    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);//to gpu.
+    glBufferData(GL_ARRAY_BUFFER,vertices.size() * sizeof(float),vertices.data(),GL_STATIC_DRAW);
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);//for layout
     glEnableVertexAttribArray(0);//for layout
     glBindVertexArray(0);// unbind vao as done.
 
-    PhysicsObject tri;
-    tri.mass=10.0f;
+    PhysicsObject tri(10.0f, mesh);
     tri.position={0.0f, 0.0f, 8.0f};
     tri.velocity={0.0f, 0.0f, 0.0f};
-    tri.acceleration={0.0f, 0.0f, -9.81f};
 
-    tri.centerOfMass={0.0f, 0.2f, 0.0f};
     tri.orientation = glm::mat3(glm::rotate(
         glm::mat4(1.0f),
         glm::radians(45.0f),
@@ -231,7 +166,6 @@ int main(){
         ));
     tri.angularVelocity = glm::vec3(0.0f);
 
-    tri.mesh=mesh;
 
     const float aspectRatio=1280.0f/720.0f;
     const glm::mat4 projection=glm::perspective(glm::radians(45.0f),aspectRatio,0.1f,100.0f);
@@ -269,9 +203,8 @@ int main(){
         const float deltaTime = static_cast<float>(std::min(currentFrameTime - previousFrameTime, 0.05));// chnge in time.
 
         previousFrameTime = currentFrameTime;
-
-        updateObject(tri, deltaTime);
-        float lowest=lowestPoint(tri);
+        tri.updateObject(deltaTime);
+        float lowest = tri.lowestPoint();
 
         if(lowest<=groundZ){
             tri.position.z+=groundZ-lowest;
@@ -299,9 +232,9 @@ int main(){
 
 
         glBindVertexArray(groundVao);
-        glDrawArrays(GL_TRIANGLES, 0, 6);
+        glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(vertices.size()/3));
 
-        const glm::mat4 model=glm::translate(glm::mat4(1.0f), tri.position)*glm::mat4(tri.orientation);
+        const glm::mat4 model=glm::translate(glm::mat4(1.0f), tri.position)*glm::mat4(tri.orientation)*glm::translate(glm::mat4(1.0f), -tri.centerOfMass);
 
         const glm::mat4 mvp=projection*view * model;
         glUniformMatrix4fv(mvpLocation, 1, GL_FALSE, glm::value_ptr(mvp));
