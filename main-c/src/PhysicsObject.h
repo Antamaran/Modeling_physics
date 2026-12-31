@@ -2,8 +2,7 @@
 
 #include <glm/glm.hpp>
 #include <vector>
-#include <glm/gtc/matrix_transform.hpp>
-
+#include "BVH.h"
 //CONSTANTS
 const float gravity = 9.81f;
 const float rho0 = 1.225f;              // Sea-level air density (kg/m^3)
@@ -31,6 +30,10 @@ public:
     glm::vec3 angularVelocity{0.0f}; //make world for now, if nescesery turn local later. 
 
     TriangleMesh mesh;
+    BVH bvh;
+
+    AABB getWorldBounds() const;
+    glm::vec3 localToWorld(const glm::vec3& point) const;
 
     PhysicsObject(float mass, const TriangleMesh& mesh);
 

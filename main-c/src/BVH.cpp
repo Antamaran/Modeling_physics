@@ -1,5 +1,69 @@
-#include "AABB.h"
+#include "BVH.h"
+#include "BVH.h"
 
+void AABB::expand(const glm::vec3& point){
+    for(int i=0; i<3; i++){
+        min[i]=glm::min(min[i], point[i]);
+        max[i]=glm::max(max[i], point[i]);
+    }
+}
+
+void AABB::expand(const AABB& other){
+    for(int i=0; i<3; i++){
+        min[i]=glm::min(min[i], other.min[i]);
+        max[i]=glm::max(max[i], other.max[i]);
+    }
+}
+
+bool AABB::intersects(const AABB& other) const{
+    if(max[0]<other.min[0] || other.max[0]<min[0]){
+        return false;
+    }
+    if(max[1]<other.min[1] || other.max[1]<min[1]){
+        return false;
+    }
+    if(max[2]<other.min[2] || other.max[2]<min[2]){
+        return false;
+    }
+    return true;
+}
+
+glm::vec3 AABB::center() const{
+    return (max+min)/2.0f;
+}
+
+float AABB::surfaceArea() const{
+    glm::vec3 extent=max-min;
+
+    return 2.0f*(extent.x*extent.y+extent.x*extent.z+extent.y*extent.z);
+}
+
+AABB AABB::transform(const glm::mat3& orientation,const glm::vec3& position) const{
+    AABB result;
+
+    for(int i=0; i<2; i++){
+        for(int j=0; j<2; j++){
+            for(int k=0; k<2; k++){
+
+                glm::vec3 corner;
+
+                corner.x=i==0 ? min.x : max.x;
+                corner.y=j==0 ? min.y : max.y;
+                corner.z=k==0 ? min.z : max.z;
+
+                glm::vec3 worldCorner=orientation*corner+position;
+
+                result.expand(worldCorner);
+            }
+        }
+    }
+
+    return result;
+}
+
+bool BVHNode::isLeaf() const{
+    return triangleCount>0;
+}
 void BVH::build(const TriangleMesh& mesh){
     nodes.clear();
     triangleIndices.clear();

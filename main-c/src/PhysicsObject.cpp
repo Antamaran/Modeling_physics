@@ -1,6 +1,7 @@
 #include "PhysicsObject.h"
 #include <algorithm>
 #include <cmath>
+#include <glm/gtc/matrix_transform.hpp>
 
 PhysicsObject::PhysicsObject(float mass, const TriangleMesh& amesh): mass(mass), mesh(amesh){
 
@@ -11,6 +12,17 @@ PhysicsObject::PhysicsObject(float mass, const TriangleMesh& amesh): mass(mass),
         t.b-=centerOfMass;
         t.c-=centerOfMass;
     }
+    bvh.build(this->mesh);
+}
+AABB PhysicsObject::getWorldBounds() const{
+    if(bvh.nodes.empty()){
+        return AABB{};
+    }
+    return bvh.nodes[0].bounds.transform(orientation, position);
+}
+
+glm::vec3 PhysicsObject::localToWorld(const glm::vec3& point) const{
+    return orientation*point+position;
 }
 glm::vec3 PhysicsObject::calculateCenterOfMass() const {
     glm::vec3 temp_com{0.0f};

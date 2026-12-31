@@ -2,6 +2,7 @@
 
 #include <glm/glm.hpp>
 #include <vector>
+
 #include <limits>
 
 struct AABB {
@@ -13,6 +14,8 @@ struct AABB {
 
     glm::vec3 center() const;
     float surfaceArea() const;
+    bool intersects(const AABB& other) const;
+    AABB transform(const glm::mat3& orientation,const glm::vec3& position) const;
 };
 
 struct BVHNode {
