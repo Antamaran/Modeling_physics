@@ -7,7 +7,7 @@
 #include <iostream>
 #include <glm/gtc/type_ptr.hpp>
 #include "PhysicsObject.h"
-
+#include "Collision.h"
 
 TriangleMesh mesh{
     {{-1.0f, -1.0f, 0.0f}, { 1.0f, -1.0f, 0.0f}, { 0.0f, 1.0f, 0.2f}}
@@ -202,16 +202,16 @@ int main(){
 
         previousFrameTime = currentFrameTime;
         tri.updateObject(deltaTime);
-        float lowest = tri.lowestPoint();
+        std::vector<Contact> contacts=checkGroundCollision(tri, groundZ);
 
-        if(lowest<=groundZ){
-            tri.position.z+=groundZ-lowest;
-
-            if(tri.velocity.z<0.0f){
-                tri.velocity.z=0.0f;
-            }
+        float max=0.0f;
+        for(Contact c:contacts){
+            max=glm::max(c.depth, max);
         }
+        tri.position+=max;
 
+        tri.velocity[2]=0;
+        
         int framebufferWidth;
         int framebufferHeight;
         glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);
