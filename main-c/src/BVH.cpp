@@ -39,24 +39,22 @@ float AABB::surfaceArea() const{
 }
 
 AABB AABB::transform(const glm::mat3& orientation,const glm::vec3& position) const{
+    ///
+    //essentialy center'=orientation*center+pos. extent'=|orientation|*extent. 
+    ///
+
+    glm::vec3 c=center();
+    glm::vec3 extent=(max-min)/2.0f;
+
+    glm::vec3 worldCenter=orientation*c+position;
+
+    glm::mat3 absOrientation{glm::abs(orientation[0]), glm::abs(orientation[1]), glm::abs(orientation[2])};
+
+    glm::vec3 worldExtent=absOrientation*extent;
+
     AABB result;
-
-    for(int i=0; i<2; i++){
-        for(int j=0; j<2; j++){
-            for(int k=0; k<2; k++){
-
-                glm::vec3 corner;
-
-                corner.x=i==0 ? min.x : max.x;
-                corner.y=j==0 ? min.y : max.y;
-                corner.z=k==0 ? min.z : max.z;
-
-                glm::vec3 worldCorner=orientation*corner+position;
-
-                result.expand(worldCorner);
-            }
-        }
-    }
+    result.min=worldCenter-worldExtent;
+    result.max=worldCenter+worldExtent;
 
     return result;
 }
