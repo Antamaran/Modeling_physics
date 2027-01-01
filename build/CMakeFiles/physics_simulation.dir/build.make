@@ -101,16 +101,50 @@ CMakeFiles/physics_simulation.dir/src/PhysicsObject.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/physics_simulation.dir/src/PhysicsObject.cpp.s"
 	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\main-c\src\PhysicsObject.cpp -o CMakeFiles\physics_simulation.dir\src\PhysicsObject.cpp.s
 
+CMakeFiles/physics_simulation.dir/src/Collisin.cpp.obj: CMakeFiles/physics_simulation.dir/flags.make
+CMakeFiles/physics_simulation.dir/src/Collisin.cpp.obj: CMakeFiles/physics_simulation.dir/includes_CXX.rsp
+CMakeFiles/physics_simulation.dir/src/Collisin.cpp.obj: C:/Users/antam/Desktop/Maths/Modeling/Modeling_physics/main-c/src/Collisin.cpp
+CMakeFiles/physics_simulation.dir/src/Collisin.cpp.obj: CMakeFiles/physics_simulation.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/physics_simulation.dir/src/Collisin.cpp.obj"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/physics_simulation.dir/src/Collisin.cpp.obj -MF CMakeFiles\physics_simulation.dir\src\Collisin.cpp.obj.d -o CMakeFiles\physics_simulation.dir\src\Collisin.cpp.obj -c C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\main-c\src\Collisin.cpp
+
+CMakeFiles/physics_simulation.dir/src/Collisin.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/physics_simulation.dir/src/Collisin.cpp.i"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\main-c\src\Collisin.cpp > CMakeFiles\physics_simulation.dir\src\Collisin.cpp.i
+
+CMakeFiles/physics_simulation.dir/src/Collisin.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/physics_simulation.dir/src/Collisin.cpp.s"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\main-c\src\Collisin.cpp -o CMakeFiles\physics_simulation.dir\src\Collisin.cpp.s
+
+CMakeFiles/physics_simulation.dir/src/BVH.cpp.obj: CMakeFiles/physics_simulation.dir/flags.make
+CMakeFiles/physics_simulation.dir/src/BVH.cpp.obj: CMakeFiles/physics_simulation.dir/includes_CXX.rsp
+CMakeFiles/physics_simulation.dir/src/BVH.cpp.obj: C:/Users/antam/Desktop/Maths/Modeling/Modeling_physics/main-c/src/BVH.cpp
+CMakeFiles/physics_simulation.dir/src/BVH.cpp.obj: CMakeFiles/physics_simulation.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/physics_simulation.dir/src/BVH.cpp.obj"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/physics_simulation.dir/src/BVH.cpp.obj -MF CMakeFiles\physics_simulation.dir\src\BVH.cpp.obj.d -o CMakeFiles\physics_simulation.dir\src\BVH.cpp.obj -c C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\main-c\src\BVH.cpp
+
+CMakeFiles/physics_simulation.dir/src/BVH.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/physics_simulation.dir/src/BVH.cpp.i"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\main-c\src\BVH.cpp > CMakeFiles\physics_simulation.dir\src\BVH.cpp.i
+
+CMakeFiles/physics_simulation.dir/src/BVH.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/physics_simulation.dir/src/BVH.cpp.s"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\main-c\src\BVH.cpp -o CMakeFiles\physics_simulation.dir\src\BVH.cpp.s
+
 # Object files for target physics_simulation
 physics_simulation_OBJECTS = \
 "CMakeFiles/physics_simulation.dir/src/main.cpp.obj" \
-"CMakeFiles/physics_simulation.dir/src/PhysicsObject.cpp.obj"
+"CMakeFiles/physics_simulation.dir/src/PhysicsObject.cpp.obj" \
+"CMakeFiles/physics_simulation.dir/src/Collisin.cpp.obj" \
+"CMakeFiles/physics_simulation.dir/src/BVH.cpp.obj"
 
 # External object files for target physics_simulation
 physics_simulation_EXTERNAL_OBJECTS =
 
 physics_simulation.exe: CMakeFiles/physics_simulation.dir/src/main.cpp.obj
 physics_simulation.exe: CMakeFiles/physics_simulation.dir/src/PhysicsObject.cpp.obj
+physics_simulation.exe: CMakeFiles/physics_simulation.dir/src/Collisin.cpp.obj
+physics_simulation.exe: CMakeFiles/physics_simulation.dir/src/BVH.cpp.obj
 physics_simulation.exe: CMakeFiles/physics_simulation.dir/build.make
 physics_simulation.exe: C:/vcpkg/installed/x64-mingw-dynamic/debug/lib/libglfw3dll.a
 physics_simulation.exe: C:/vcpkg/installed/x64-mingw-dynamic/debug/lib/libglad.a
@@ -118,7 +152,7 @@ physics_simulation.exe: C:/vcpkg/installed/x64-mingw-dynamic/debug/lib/libglm.a
 physics_simulation.exe: CMakeFiles/physics_simulation.dir/linkLibs.rsp
 physics_simulation.exe: CMakeFiles/physics_simulation.dir/objects1.rsp
 physics_simulation.exe: CMakeFiles/physics_simulation.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX executable physics_simulation.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX executable physics_simulation.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\physics_simulation.dir\link.txt --verbose=$(VERBOSE)
 	C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -noprofile -executionpolicy Bypass -file C:/vcpkg/scripts/buildsystems/msbuild/applocal.ps1 -targetBinary C:/Users/antam/Desktop/Maths/Modeling/Modeling_physics/build/physics_simulation.exe -installedDir C:/vcpkg/installed/x64-mingw-dynamic/bin -OutVariable out
 

@@ -9,12 +9,6 @@ const float rho0 = 1.225f;              // Sea-level air density (kg/m^3)
 const float scaleHeight = 8500.0f;      // Atmosphere scale height (m)
 const float dragCoefficient = 2.0f;
 
-struct Triangle {
-    glm::vec3 a;
-    glm::vec3 b;
-    glm::vec3 c;
-};
-
 
 using TriangleMesh = std::vector<Triangle>;
 

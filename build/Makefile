@@ -128,6 +128,54 @@ physics_simulation/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\physics_simulation.dir\build.make CMakeFiles/physics_simulation.dir/build
 .PHONY : physics_simulation/fast
 
+src/BVH.obj: src/BVH.cpp.obj
+.PHONY : src/BVH.obj
+
+# target to build an object file
+src/BVH.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\physics_simulation.dir\build.make CMakeFiles/physics_simulation.dir/src/BVH.cpp.obj
+.PHONY : src/BVH.cpp.obj
+
+src/BVH.i: src/BVH.cpp.i
+.PHONY : src/BVH.i
+
+# target to preprocess a source file
+src/BVH.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\physics_simulation.dir\build.make CMakeFiles/physics_simulation.dir/src/BVH.cpp.i
+.PHONY : src/BVH.cpp.i
+
+src/BVH.s: src/BVH.cpp.s
+.PHONY : src/BVH.s
+
+# target to generate assembly for a file
+src/BVH.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\physics_simulation.dir\build.make CMakeFiles/physics_simulation.dir/src/BVH.cpp.s
+.PHONY : src/BVH.cpp.s
+
+src/Collisin.obj: src/Collisin.cpp.obj
+.PHONY : src/Collisin.obj
+
+# target to build an object file
+src/Collisin.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\physics_simulation.dir\build.make CMakeFiles/physics_simulation.dir/src/Collisin.cpp.obj
+.PHONY : src/Collisin.cpp.obj
+
+src/Collisin.i: src/Collisin.cpp.i
+.PHONY : src/Collisin.i
+
+# target to preprocess a source file
+src/Collisin.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\physics_simulation.dir\build.make CMakeFiles/physics_simulation.dir/src/Collisin.cpp.i
+.PHONY : src/Collisin.cpp.i
+
+src/Collisin.s: src/Collisin.cpp.s
+.PHONY : src/Collisin.s
+
+# target to generate assembly for a file
+src/Collisin.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\physics_simulation.dir\build.make CMakeFiles/physics_simulation.dir/src/Collisin.cpp.s
+.PHONY : src/Collisin.cpp.s
+
 src/PhysicsObject.obj: src/PhysicsObject.cpp.obj
 .PHONY : src/PhysicsObject.obj
 
@@ -185,6 +233,12 @@ help:
 	@echo ... edit_cache
 	@echo ... rebuild_cache
 	@echo ... physics_simulation
+	@echo ... src/BVH.obj
+	@echo ... src/BVH.i
+	@echo ... src/BVH.s
+	@echo ... src/Collisin.obj
+	@echo ... src/Collisin.i
+	@echo ... src/Collisin.s
 	@echo ... src/PhysicsObject.obj
 	@echo ... src/PhysicsObject.i
 	@echo ... src/PhysicsObject.s

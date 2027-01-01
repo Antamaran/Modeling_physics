@@ -253,6 +253,17 @@ CMakeFiles/physics_simulation.dir/src/PhysicsObject.cpp.obj: \
  C:/vcpkg/installed/x64-mingw-dynamic/include/glm/detail/type_half.inl \
  C:/vcpkg/installed/x64-mingw-dynamic/include/glm/integer.hpp \
  C:/vcpkg/installed/x64-mingw-dynamic/include/glm/detail/func_integer.inl \
+ C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\main-c\src\BVH.h \
+ C:/msys64/ucrt64/include/c++/14.2.0/algorithm \
+ C:/msys64/ucrt64/include/c++/14.2.0/bits/stl_algo.h \
+ C:/msys64/ucrt64/include/c++/14.2.0/bits/algorithmfwd.h \
+ C:/msys64/ucrt64/include/c++/14.2.0/bits/stl_heap.h \
+ C:/msys64/ucrt64/include/c++/14.2.0/bits/uniform_int_dist.h \
+ C:/msys64/ucrt64/include/c++/14.2.0/bits/stl_tempbuf.h \
+ C:/msys64/ucrt64/include/c++/14.2.0/bits/ranges_algo.h \
+ C:/msys64/ucrt64/include/c++/14.2.0/bits/ranges_algobase.h \
+ C:/msys64/ucrt64/include/c++/14.2.0/pstl/glue_algorithm_defs.h \
+ C:/msys64/ucrt64/include/c++/14.2.0/pstl/execution_defs.h \
  C:/vcpkg/installed/x64-mingw-dynamic/include/glm/gtc/matrix_transform.hpp \
  C:/vcpkg/installed/x64-mingw-dynamic/include/glm/ext/matrix_projection.hpp \
  C:/vcpkg/installed/x64-mingw-dynamic/include/glm/gtc/constants.hpp \
@@ -264,14 +275,4 @@ CMakeFiles/physics_simulation.dir/src/PhysicsObject.cpp.obj: \
  C:/vcpkg/installed/x64-mingw-dynamic/include/glm/ext/matrix_clip_space.inl \
  C:/vcpkg/installed/x64-mingw-dynamic/include/glm/ext/matrix_transform.hpp \
  C:/vcpkg/installed/x64-mingw-dynamic/include/glm/ext/matrix_transform.inl \
- C:/vcpkg/installed/x64-mingw-dynamic/include/glm/gtc/matrix_transform.inl \
- C:/msys64/ucrt64/include/c++/14.2.0/algorithm \
- C:/msys64/ucrt64/include/c++/14.2.0/bits/stl_algo.h \
- C:/msys64/ucrt64/include/c++/14.2.0/bits/algorithmfwd.h \
- C:/msys64/ucrt64/include/c++/14.2.0/bits/stl_heap.h \
- C:/msys64/ucrt64/include/c++/14.2.0/bits/uniform_int_dist.h \
- C:/msys64/ucrt64/include/c++/14.2.0/bits/stl_tempbuf.h \
- C:/msys64/ucrt64/include/c++/14.2.0/bits/ranges_algo.h \
- C:/msys64/ucrt64/include/c++/14.2.0/bits/ranges_algobase.h \
- C:/msys64/ucrt64/include/c++/14.2.0/pstl/glue_algorithm_defs.h \
- C:/msys64/ucrt64/include/c++/14.2.0/pstl/execution_defs.h
+ C:/vcpkg/installed/x64-mingw-dynamic/include/glm/gtc/matrix_transform.inl

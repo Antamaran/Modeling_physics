@@ -388,4 +388,6 @@ CMakeFiles/physics_simulation.dir/src/main.cpp.obj: \
  C:/msys64/ucrt64/include/string.h \
  C:/msys64/ucrt64/include/sec_api/string_s.h \
  C:/vcpkg/installed/x64-mingw-dynamic/include/glm/gtc/type_ptr.inl \
- C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\main-c\src\PhysicsObject.h
+ C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\main-c\src\PhysicsObject.h \
+ C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\main-c\src\BVH.h \
+ C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\main-c\src\Collision.h

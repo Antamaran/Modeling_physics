@@ -8,6 +8,8 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "C:/Users/antam/Desktop/Maths/Modeling/Modeling_physics/main-c/src/BVH.cpp" "CMakeFiles/physics_simulation.dir/src/BVH.cpp.obj" "gcc" "CMakeFiles/physics_simulation.dir/src/BVH.cpp.obj.d"
+  "C:/Users/antam/Desktop/Maths/Modeling/Modeling_physics/main-c/src/Collisin.cpp" "CMakeFiles/physics_simulation.dir/src/Collisin.cpp.obj" "gcc" "CMakeFiles/physics_simulation.dir/src/Collisin.cpp.obj.d"
   "C:/Users/antam/Desktop/Maths/Modeling/Modeling_physics/main-c/src/PhysicsObject.cpp" "CMakeFiles/physics_simulation.dir/src/PhysicsObject.cpp.obj" "gcc" "CMakeFiles/physics_simulation.dir/src/PhysicsObject.cpp.obj.d"
   "C:/Users/antam/Desktop/Maths/Modeling/Modeling_physics/main-c/src/main.cpp" "CMakeFiles/physics_simulation.dir/src/main.cpp.obj" "gcc" "CMakeFiles/physics_simulation.dir/src/main.cpp.obj.d"
   )

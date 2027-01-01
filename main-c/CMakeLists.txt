@@ -11,6 +11,8 @@ add_executable(
     physics_simulation
     src/main.cpp
     src/PhysicsObject.cpp
+    src/Collisin.cpp
+    src/BVH.cpp
 )
 target_link_libraries(
     physics_simulation

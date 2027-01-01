@@ -84,12 +84,12 @@ clean: CMakeFiles/physics_simulation.dir/clean
 CMakeFiles/physics_simulation.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\physics_simulation.dir\build.make CMakeFiles/physics_simulation.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\physics_simulation.dir\build.make CMakeFiles/physics_simulation.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\build\CMakeFiles --progress-num=1,2,3 "Built target physics_simulation"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\build\CMakeFiles --progress-num=1,2,3,4,5 "Built target physics_simulation"
 .PHONY : CMakeFiles/physics_simulation.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/physics_simulation.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\build\CMakeFiles 3
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\build\CMakeFiles 5
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/physics_simulation.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\build\CMakeFiles 0
 .PHONY : CMakeFiles/physics_simulation.dir/rule
@@ -101,7 +101,7 @@ physics_simulation: CMakeFiles/physics_simulation.dir/rule
 # codegen rule for target.
 CMakeFiles/physics_simulation.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\physics_simulation.dir\build.make CMakeFiles/physics_simulation.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\build\CMakeFiles --progress-num=1,2,3 "Finished codegen for target physics_simulation"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\antam\Desktop\Maths\Modeling\Modeling_physics\build\CMakeFiles --progress-num=1,2,3,4,5 "Finished codegen for target physics_simulation"
 .PHONY : CMakeFiles/physics_simulation.dir/codegen
 
 # clean rule for target.

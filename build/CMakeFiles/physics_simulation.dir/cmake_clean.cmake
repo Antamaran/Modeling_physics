@@ -1,4 +1,8 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/physics_simulation.dir/src/BVH.cpp.obj"
+  "CMakeFiles/physics_simulation.dir/src/BVH.cpp.obj.d"
+  "CMakeFiles/physics_simulation.dir/src/Collisin.cpp.obj"
+  "CMakeFiles/physics_simulation.dir/src/Collisin.cpp.obj.d"
   "CMakeFiles/physics_simulation.dir/src/PhysicsObject.cpp.obj"
   "CMakeFiles/physics_simulation.dir/src/PhysicsObject.cpp.obj.d"
   "CMakeFiles/physics_simulation.dir/src/main.cpp.obj"
